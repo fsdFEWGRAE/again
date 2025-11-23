@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>P9 Tweek Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="space-bg"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="shell">
+    <!-- Login Card -->
+    <div id="login-card" class="card card-login">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="P9 Logo" class="logo" />
+        <div class="logo-text">
+          <h1>P9 Tweek</h1>
+          <p>لوحة تحكم المشتركين</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="hint">ادخل باسوورد الأدمن للدخول للوحة التحكم</p>
+
+      <div class="field">
+        <label>Admin Password</label>
+        <input type="password" id="adminPassword" placeholder="••••••••" />
+      </div>
+
+      <button id="loginBtn" class="btn primary-btn">
+        دخول لوحة التحكم
+      </button>
+
+      <p id="loginError" class="error"></p>
+      <p class="mini">P9 Store · Cosmic Control Panel</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="card card-dashboard hidden">
+      <div class="dash-header">
+        <div class="dash-title">
+          <img src="logo.png" class="logo small" />
+          <div>
+            <h2>P9 Tweek Dashboard</h2>
+            <p>إدارة المستخدمين و الاشتراكات و HWID</p>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn ghost-btn">تسجيل خروج</button>
+      </div>
+
+      <div class="dash-grid">
+        <section class="section">
+          <h3>إضافة / تعديل مستخدم</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>User ID (للتعديل فقط)</label>
+              <input id="userId" type="text" placeholder="آلي - لا تعدّله عند الإضافة" />
+            </div>
+            <div class="field">
+              <label>Username</label>
+              <input id="username" type="text" placeholder="مثال: p9_client" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="email" type="email" placeholder="اختياري" />
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input id="password" type="text" placeholder="مطلوب عند إضافة مستخدم جديد" />
+            </div>
+            <div class="field">
+              <label>خطة الاشتراك</label>
+              <select id="subscriptionPlan">
+                <option value="premium">Premium</option>
+                <option value="basic">Basic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>تاريخ انتهاء الاشتراك</label>
+              <input id="subscriptionExpiresAt" type="datetime-local" />
+            </div>
+            <div class="field">
+              <label>حالة الحساب</label>
+              <select id="isActive">
+                <option value="true">نشط</option>
+                <option value="false">موقوف</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="createUserBtn" class="btn primary-btn">إضافة مستخدم جديد</button>
+            <button id="updateUserBtn" class="btn ghost-btn">تعديل مستخدم موجود</button>
+          </div>
+          <p id="formMsg" class="msg"></p>
+        </section>
+
+        <section class="section">
+          <h3>قائمة المستخدمين</h3>
+          <div id="usersList" class="users-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
